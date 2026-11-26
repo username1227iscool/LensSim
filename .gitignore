@@ -1,0 +1,9 @@
+bin/
+bin-int/
+vendor/
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+imgui.ini
