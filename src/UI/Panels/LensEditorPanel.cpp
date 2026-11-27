@@ -18,6 +18,8 @@
 #include <utility>
 #include <vector>
 
+#include "UI/Panels/LensEditorPanel.h"
+
 namespace ls::ui {
     namespace {
 
@@ -241,19 +243,13 @@ namespace ls::ui {
             if (ImGui::Button("Add apature")) {
             }
 
-            ImGui::SeparatorText("Add sensor");
+            ImGui::SeparatorText("Sensor");
 
-            static double sensorX = 0.0;
-            static double sensorY = 0.0;
-
-            ImGui::InputDouble("X Position", &sensorX);
+            ImGui::InputDouble("Z Position", &sensorZ);
             ImGui::InputDouble("Y Position", &sensorY);
+            ImGui::InputDouble("Half Height", &sensorHalfHeight);
 
-            if (ImGui::Button("Add sensor")) {
-                ImVec2 position(sensorX, sensorY);
-
-                // Add your sensor using position
-            }
+            
         }
         ImGui::End();
     }

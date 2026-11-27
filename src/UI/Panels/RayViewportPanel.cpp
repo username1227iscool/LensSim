@@ -15,7 +15,8 @@
 #include "Optics/Lens/lens.h"
 #include "Optics/OpticsCore.h"
 
-#include "UI/Controls/LensEditorPanel.h"
+
+#include "UI/Panels/LensEditorPanel.h"
 
 namespace ls::ui {
     namespace {
