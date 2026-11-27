@@ -1,0 +1,16 @@
+{
+  "format": "LensSimulator",
+  "version": 1,
+  "surrounding_index": 1.0,
+  "elements": [
+    {
+      "name": "Plano-convex f=100 (curved side first)",
+      "z": 0.0,
+      "front_radius": 51.67999999999998,
+      "rear_radius": 1000000000.0,
+      "center_thickness": 6.0,
+      "semi_diameter": 15.0,
+      "n": 1.5168
+    }
+  ]
+}

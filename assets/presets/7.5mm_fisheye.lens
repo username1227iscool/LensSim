@@ -1,0 +1,115 @@
+{
+  "format": "LensSimulator",
+  "version": 1,
+  "surrounding_index": 1.0,
+  "elements": [
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 01",
+      "z": 0.0,
+      "front_radius": 57.969,
+      "rear_radius": 13.03725,
+      "center_thickness": 2.3385,
+      "semi_diameter": 16.0,
+      "n": 1.6204
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 02",
+      "z": 15.8385,
+      "front_radius": 54.47325,
+      "rear_radius": 10.668,
+      "center_thickness": 1.95,
+      "semi_diameter": 16.0,
+      "n": 1.713
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 03",
+      "z": 25.2885,
+      "front_radius": 58.90575,
+      "rear_radius": -15.1605,
+      "center_thickness": 7.5,
+      "semi_diameter": 16.0,
+      "n": 1.5934
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 04",
+      "z": 32.7885,
+      "front_radius": -15.1605,
+      "rear_radius": 13.2795,
+      "center_thickness": 1.05,
+      "semi_diameter": 16.0,
+      "n": 1.72
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 05",
+      "z": 34.24575,
+      "front_radius": 23.50125,
+      "rear_radius": 6.96825,
+      "center_thickness": 1.05,
+      "semi_diameter": 16.0,
+      "n": 1.589
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 06",
+      "z": 35.29575,
+      "front_radius": 6.96825,
+      "rear_radius": -13.833,
+      "center_thickness": 3.75,
+      "semi_diameter": 16.0,
+      "n": 1.5955
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 07",
+      "z": 40.54575,
+      "front_radius": 1000000000000.0,
+      "rear_radius": 1000000000000.0,
+      "center_thickness": 1.5,
+      "semi_diameter": 16.0,
+      "n": 1.5186
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 08",
+      "z": 46.2105,
+      "front_radius": -39.95475,
+      "rear_radius": 15.594,
+      "center_thickness": 1.2,
+      "semi_diameter": 16.0,
+      "n": 1.883
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 09",
+      "z": 47.4105,
+      "front_radius": 15.594,
+      "rear_radius": -16.46475,
+      "center_thickness": 3.88125,
+      "semi_diameter": 16.0,
+      "n": 1.5112
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 10",
+      "z": 54.159,
+      "front_radius": 45.96975,
+      "rear_radius": -25.185,
+      "center_thickness": 2.715,
+      "semi_diameter": 16.0,
+      "n": 1.4645
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 11",
+      "z": 57.237,
+      "front_radius": -1256.1,
+      "rear_radius": 18.96,
+      "center_thickness": 1.5,
+      "semi_diameter": 16.0,
+      "n": 1.7847
+    },
+    {
+      "name": "7.5mm fisheye patent proxy - Minolta US4009943A Example 1 - Element 12",
+      "z": 58.737,
+      "front_radius": 18.96,
+      "rear_radius": -14.7285,
+      "center_thickness": 6.75,
+      "semi_diameter": 16.0,
+      "n": 1.4787
+    }
+  ]
+}

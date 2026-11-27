@@ -1,0 +1,196 @@
+{
+  "format": "LensSimulator",
+  "version": 1,
+  "surrounding_index": 1.0,
+  "elements": [
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 01",
+      "z": 0.0,
+      "front_radius": 155.5198,
+      "rear_radius": 83.6531,
+      "center_thickness": 1.5,
+      "semi_diameter": 25.0,
+      "n": 1.8061
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 02",
+      "z": 1.5,
+      "front_radius": 83.6531,
+      "rear_radius": -1844.7834,
+      "center_thickness": 7.1965,
+      "semi_diameter": 25.0,
+      "n": 1.497
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 03",
+      "z": 8.8965,
+      "front_radius": 73.3988,
+      "rear_radius": 461.0825,
+      "center_thickness": 6.9834,
+      "semi_diameter": 25.0,
+      "n": 1.437
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 04",
+      "z": 69.0641,
+      "front_radius": 47.5905,
+      "rear_radius": 579.8823,
+      "center_thickness": 4.6723,
+      "semi_diameter": 25.0,
+      "n": 1.85883
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 05",
+      "z": 74.5133,
+      "front_radius": 195.9849,
+      "rear_radius": 23.4952,
+      "center_thickness": 1.2,
+      "semi_diameter": 25.0,
+      "n": 1.755
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 06",
+      "z": 81.5946,
+      "front_radius": 952.5687,
+      "rear_radius": 54.2303,
+      "center_thickness": 1.0,
+      "semi_diameter": 25.0,
+      "n": 1.72916
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 07",
+      "z": 82.7946,
+      "front_radius": 33.1087,
+      "rear_radius": 92.4947,
+      "center_thickness": 3.6676,
+      "semi_diameter": 25.0,
+      "n": 1.84666
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 08",
+      "z": 90.2539,
+      "front_radius": -42.622,
+      "rear_radius": -206.1433,
+      "center_thickness": 1.0,
+      "semi_diameter": 25.0,
+      "n": 2.00069
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 09",
+      "z": 94.2539,
+      "front_radius": 38.511,
+      "rear_radius": 745.9337,
+      "center_thickness": 4.9076,
+      "semi_diameter": 25.0,
+      "n": 1.7433
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 10",
+      "z": 100.1488,
+      "front_radius": 44.9383,
+      "rear_radius": 20.7729,
+      "center_thickness": 1.0,
+      "semi_diameter": 25.0,
+      "n": 2.00069
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 11",
+      "z": 101.1488,
+      "front_radius": 20.7729,
+      "rear_radius": 320.7119,
+      "center_thickness": 6.9899,
+      "semi_diameter": 25.0,
+      "n": 1.59282
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 12",
+      "z": 111.283,
+      "front_radius": -110.539,
+      "rear_radius": 26.197,
+      "center_thickness": 0.9,
+      "semi_diameter": 25.0,
+      "n": 1.61266
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 13",
+      "z": 112.183,
+      "front_radius": 26.197,
+      "rear_radius": 46.4599,
+      "center_thickness": 3.2065,
+      "semi_diameter": 25.0,
+      "n": 1.85451
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 14",
+      "z": 116.7395,
+      "front_radius": 43.7334,
+      "rear_radius": -23.4024,
+      "center_thickness": 8.0145,
+      "semi_diameter": 25.0,
+      "n": 1.59282
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 15",
+      "z": 124.754,
+      "front_radius": -23.4024,
+      "rear_radius": 876.6337,
+      "center_thickness": 1.1,
+      "semi_diameter": 25.0,
+      "n": 1.8707
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 16",
+      "z": 127.4114,
+      "front_radius": 68.9746,
+      "rear_radius": -46.2047,
+      "center_thickness": 4.7794,
+      "semi_diameter": 25.0,
+      "n": 1.85108
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 17",
+      "z": 134.6906,
+      "front_radius": 1529.6006,
+      "rear_radius": -77.7371,
+      "center_thickness": 2.3821,
+      "semi_diameter": 25.0,
+      "n": 1.92286
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 18",
+      "z": 137.0727,
+      "front_radius": -77.7371,
+      "rear_radius": 31.7386,
+      "center_thickness": 0.8,
+      "semi_diameter": 25.0,
+      "n": 1.72916
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 19",
+      "z": 154.8341,
+      "front_radius": 107.0583,
+      "rear_radius": -62.381,
+      "center_thickness": 4.9111,
+      "semi_diameter": 25.0,
+      "n": 1.58313
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 20",
+      "z": 175.1879,
+      "front_radius": -22.0,
+      "rear_radius": -24.0197,
+      "center_thickness": 0.2,
+      "semi_diameter": 25.0,
+      "n": 1.5361
+    },
+    {
+      "name": "Tamron 70-180mm F2.8 VC VXD G2 patent candidate - 180mm end - Element 21",
+      "z": 175.3879,
+      "front_radius": -24.0197,
+      "rear_radius": -49.68,
+      "center_thickness": 1.7,
+      "semi_diameter": 25.0,
+      "n": 1.90366
+    }
+  ]
+}

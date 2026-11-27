@@ -1,0 +1,16 @@
+{
+  "format": "LensSimulator",
+  "version": 1,
+  "surrounding_index": 1.0,
+  "elements": [
+    {
+      "name": "Biconcave f=-100",
+      "z": 0.0,
+      "front_radius": -104.37223870982483,
+      "rear_radius": 104.37223870982483,
+      "center_thickness": 6.0,
+      "semi_diameter": 15.0,
+      "n": 1.5168
+    }
+  ]
+}

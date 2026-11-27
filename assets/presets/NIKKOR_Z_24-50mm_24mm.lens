@@ -1,0 +1,115 @@
+{
+  "format": "LensSimulator",
+  "version": 1,
+  "surrounding_index": 1.0,
+  "elements": [
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 01",
+      "z": 0.0,
+      "front_radius": 71.885,
+      "rear_radius": 15.312,
+      "center_thickness": 1.2,
+      "semi_diameter": 22.0,
+      "n": 1.6968
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 02",
+      "z": 9.0,
+      "front_radius": -298.152,
+      "rear_radius": 93.305,
+      "center_thickness": 1.57,
+      "semi_diameter": 22.0,
+      "n": 1.53048
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 03",
+      "z": 12.35,
+      "front_radius": 26.391,
+      "rear_radius": 37.81,
+      "center_thickness": 2.21,
+      "semi_diameter": 22.0,
+      "n": 1.92286
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 04",
+      "z": 34.533,
+      "front_radius": 21.71,
+      "rear_radius": 383.239,
+      "center_thickness": 2.23,
+      "semi_diameter": 22.0,
+      "n": 1.497
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 05",
+      "z": 37.013,
+      "front_radius": 31.562,
+      "rear_radius": -20.356,
+      "center_thickness": 3.16,
+      "semi_diameter": 22.0,
+      "n": 1.497
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 06",
+      "z": 40.173,
+      "front_radius": -20.356,
+      "rear_radius": -20.356,
+      "center_thickness": 0.01,
+      "semi_diameter": 22.0,
+      "n": 1.514
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 07",
+      "z": 40.183,
+      "front_radius": -20.356,
+      "rear_radius": 103.171,
+      "center_thickness": 0.89,
+      "semi_diameter": 22.0,
+      "n": 1.70154
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 08",
+      "z": 45.843,
+      "front_radius": 22.656,
+      "rear_radius": -32.267,
+      "center_thickness": 4.2,
+      "semi_diameter": 22.0,
+      "n": 1.58313
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 09",
+      "z": 52.553,
+      "front_radius": 21.017,
+      "rear_radius": 11.988,
+      "center_thickness": 1.0,
+      "semi_diameter": 22.0,
+      "n": 1.64769
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 10",
+      "z": 62.214,
+      "front_radius": -27.734,
+      "rear_radius": -393.55,
+      "center_thickness": 0.9,
+      "semi_diameter": 22.0,
+      "n": 1.83481
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 11",
+      "z": 64.964,
+      "front_radius": -135.797,
+      "rear_radius": -189.242,
+      "center_thickness": 1.5,
+      "semi_diameter": 22.0,
+      "n": 1.53048
+    },
+    {
+      "name": "NIKKOR Z 24-50mm patent candidate - 24mm end - Element 12",
+      "z": 70.912,
+      "front_radius": -99.603,
+      "rear_radius": -34.47,
+      "center_thickness": 4.89,
+      "semi_diameter": 22.0,
+      "n": 1.64769
+    }
+  ]
+}
