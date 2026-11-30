@@ -86,8 +86,8 @@ void DrawLensEditor(PanelState& s) {
         if (els.empty()) ImGui::TextDisabled("No lenses yet. Add one above.");
         for (int i = 0; i < static_cast<int>(els.size()); ++i) {
             char label[128];
-            std::snprintf(label, sizeof label, "%d. %s  -  %s   z = %.1f mm", i + 1, els[i].name.c_str(),
-                          ShapeName(els[i]), els[i].z);
+            std::snprintf(label, sizeof label, "%d. %s  -  %s   z = %.1f mm%s", i + 1, els[i].name.c_str(),
+                          ShapeName(els[i]), els[i].z, els[i].cementToPrevious ? "   (cemented)" : "");
             if (ImGui::Selectable(label, i == s.selectedLens)) s.selectedLens = i;
         }
 
@@ -95,6 +95,7 @@ void DrawLensEditor(PanelState& s) {
         ImGui::BeginDisabled(!haveSelection);
         if (ImGui::Button("Duplicate") && haveSelection) {
             Element copy = els[s.selectedLens];
+            copy.cementToPrevious = false;
             copy.z += 40.0;
             copy.name += " copy";
             els.push_back(copy);
@@ -108,6 +109,7 @@ void DrawLensEditor(PanelState& s) {
         ImGui::EndDisabled();
         if (del && haveSelection) {                                        // erase after the list, never inside it
             els.erase(els.begin() + s.selectedLens);
+            SortByPosition(s.design);
             s.selectedLens = els.empty() ? -1 : std::min(s.selectedLens, static_cast<int>(els.size()) - 1);
             Touch(s);
         }
@@ -122,6 +124,15 @@ void DrawLensEditor(PanelState& s) {
             std::snprintf(nameBuf, sizeof nameBuf, "%s", e->name.c_str());
             if (ImGui::InputText("Name", nameBuf, sizeof nameBuf)) { e->name = nameBuf; edited = true; }
 
+            if (s.selectedLens > 0) {
+                bool glued = e->cementToPrevious;
+                if (ImGui::Checkbox("Cemented to previous lens", &glued)) { e->cementToPrevious = glued; edited = true; }
+                if (ImGui::IsItemHovered())
+                    ImGui::SetTooltip("Glue this lens to the one in front: they share one surface and touch.\n"
+                                      "Used in achromatic doublets and most photographic lenses.");
+            }
+            const bool glued = e->cementToPrevious;
+            ImGui::BeginDisabled(glued);                       // a cemented lens is positioned by the one in front
             if (DragMm("Position z (mm)", e->z, 0.2f, -10000.0, 10000.0)) {
                 const std::string keepName = e->name;                      // re-sort, then find it again
                 const double keepZ = e->z;
@@ -131,6 +142,7 @@ void DrawLensEditor(PanelState& s) {
                 e = &els[s.selectedLens];
                 edited = true;
             }
+            ImGui::EndDisabled();
             edited |= DragMm("Thickness (mm)", e->centerThickness, 0.1f, 0.1, 200.0);
             edited |= DragMm("Semi-diameter (mm)", e->semiDiameter, 0.2f, 0.5, 200.0);
 
@@ -144,17 +156,52 @@ void DrawLensEditor(PanelState& s) {
                 ImGui::EndCombo();
             }
 
-            edited |= RadiusField("front", "Front radius", e->frontRadius, 100.0);
+            if (glued) {
+                ImGui::TextDisabled("Front surface: shared with the previous lens's rear surface (%.2f mm)", e->frontRadius);
+            } else {
+                edited |= RadiusField("front", "Front radius", e->frontRadius, 100.0);
+            }
             edited |= RadiusField("rear",  "Rear radius",  e->rearRadius, -100.0);
             ImGui::TextDisabled("+ radius: centre of curvature on the right.  Biconvex = front +, rear -.");
-            if (edited) Touch(s);
+            if (edited) {
+                SortByPosition(s.design);                      // keeps cemented groups consistent
+                Touch(s);
+                e = &els[s.selectedLens];                      // the vector was rebuilt: look the element up again
+            }
 
             // Read-outs
             ImGui::Separator();
-            const double f = ElementFocalLength(*e, s.design.surroundingIndex);
-            if (std::isinf(f)) ImGui::Text("Focal length: infinite (no focusing power)");
-            else ImGui::Text("Focal length: %.2f mm  %s", f, f > 0 ? "(converging)" : "(diverging)");
+            if (e->cementToPrevious || (s.selectedLens + 1 < static_cast<int>(els.size()) && els[s.selectedLens + 1].cementToPrevious)) {
+                ImGui::TextDisabled("Part of a cemented group: see the Analysis panel for the focal length.");
+            } else {
+                const double f = ElementFocalLength(*e, s.design.surroundingIndex);
+                if (std::isinf(f)) ImGui::Text("Focal length: infinite (no focusing power)");
+                else ImGui::Text("Focal length: %.2f mm  %s", f, f > 0 ? "(converging)" : "(diverging)");
+            }
             ImGui::Text("Edge thickness: %.2f mm", EdgeThickness(*e));
+        }
+
+        // ---- Aperture stop -----------------------------------------------------------------
+        ImGui::SeparatorText("Aperture stop");
+        {
+            ApertureStop& stop = s.design.stop;
+            bool on = stop.enabled;
+            if (ImGui::Checkbox("Use an aperture stop", &on)) {
+                stop.enabled = on;
+                if (on) {                                         // start just in front of the first lens
+                    stop.z = els.empty() ? 0.0 : els.front().z - 0.5 * els.front().centerThickness - 5.0;
+                    stop.semiDiameter = els.empty() ? 10.0 : 0.6 * els.front().semiDiameter;
+                }
+                Touch(s);
+            }
+            if (ImGui::IsItemHovered())
+                ImGui::SetTooltip("A ring that blocks outer rays. It sets the f-number and cuts aberration.\n"
+                                  "It must sit in an air gap (not inside glass).");
+            if (stop.enabled) {
+                bool changed = DragMm("Stop position z (mm)", stop.z, 0.2f, -10000.0, 10000.0);
+                changed |= DragMm("Stop semi-diameter (mm)", stop.semiDiameter, 0.1f, 0.2, 200.0);
+                if (changed) Touch(s);
+            }
         }
 
         // ---- Problems --------------------------------------------------------------------

@@ -1,0 +1,32 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": false,
+    "z": 0.0,
+    "semi_diameter": 10.0
+  },
+  "elements": [
+    {
+      "name": "Front negative (f=-80)",
+      "z": 0.0,
+      "front_radius": -83.36390956838223,
+      "rear_radius": 83.36390956838223,
+      "center_thickness": 4.0,
+      "semi_diameter": 14.0,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Rear positive (f=45)",
+      "z": 69.67937444367078,
+      "front_radius": 45.28723885229988,
+      "rear_radius": -45.28723885229988,
+      "center_thickness": 7.0,
+      "semi_diameter": 14.0,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    }
+  ]
+}

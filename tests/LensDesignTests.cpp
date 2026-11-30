@@ -80,3 +80,15 @@ TEST(SortByPositionOrdersFrontToBack) {
     SortByPosition(d);
     CHECK(d.elements[0].name == "front");
 }
+
+TEST(ScalingADesignScalesTheFocalLengthAndKeepsTheFNumber) {
+    LensDesign d = DefaultDesign();
+    d.stop.enabled = true; d.stop.z = -8.0; d.stop.semiDiameter = 10.0;
+    const LensDesign half = ScaledDesign(d, 0.5);
+    const auto s1 = BuildSurfaces(d), s2 = BuildSurfaces(half);
+    const auto p1 = TraceParaxial(s1, s1.front().vertexZ - 1.0, 1.0, 0.0);
+    const auto p2 = TraceParaxial(s2, s2.front().vertexZ - 0.5, 1.0, 0.0);   // EFL = -y0 / slope, with y0 = 1 mm
+    CHECK_NEAR(-1.0 / p2.finalSlope, 0.5 * (-1.0 / p1.finalSlope), 1e-9);
+    CHECK(!HasErrors(Validate(half)));
+    CHECK_NEAR(half.stop.semiDiameter, 5.0, 1e-12);
+}

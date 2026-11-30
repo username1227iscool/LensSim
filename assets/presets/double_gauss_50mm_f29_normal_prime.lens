@@ -1,0 +1,72 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": 22.610662689829933,
+    "semi_diameter": 5.393772031387431
+  },
+  "elements": [
+    {
+      "name": "1 positive meniscus",
+      "z": 2.3597752637320006,
+      "front_radius": 30.31428253414083,
+      "rear_radius": 82.13948888174599,
+      "center_thickness": 4.719550527464001,
+      "semi_diameter": 10.787544062774861,
+      "n": 1.67,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "2a doublet crown",
+      "z": 8.360346648650518,
+      "front_radius": 20.32514618254006,
+      "rear_radius": 1000000000.0,
+      "center_thickness": 6.742215039234288,
+      "semi_diameter": 9.169412453358632,
+      "n": 1.67,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "2b doublet flint",
+      "z": 12.756270854231273,
+      "front_radius": 1000000000.0,
+      "rear_radius": 13.069810822415825,
+      "center_thickness": 2.0496333719272233,
+      "semi_diameter": 8.630035250219889,
+      "n": 1.699,
+      "cemented_to_previous": true
+    },
+    {
+      "name": "3a doublet flint",
+      "z": 31.05081397132525,
+      "front_radius": -15.306074100401085,
+      "rear_radius": 1000000000.0,
+      "center_thickness": 2.0496333719272233,
+      "semi_diameter": 8.090658047081146,
+      "n": 1.603,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "3b doublet crown",
+      "z": 35.17704957533663,
+      "front_radius": 1000000000.0,
+      "rear_radius": -20.456128542550275,
+      "center_thickness": 6.202837836095545,
+      "semi_diameter": 8.090658047081146,
+      "n": 1.658,
+      "cemented_to_previous": true
+    },
+    {
+      "name": "4 positive",
+      "z": 40.43597730593938,
+      "front_radius": 95.69185891272193,
+      "rear_radius": -42.83271501064807,
+      "center_thickness": 3.775640421971201,
+      "semi_diameter": 7.551280843942402,
+      "n": 1.658,
+      "cemented_to_previous": false
+    }
+  ]
+}

@@ -71,7 +71,7 @@ TEST(DivergingAndEmptySystemsAreHandled) {
     CHECK_NEAR(c.efl, -100.0, 1e-6);
 }
 
-TEST(ApertureStopCreatesVignettingCount) {
+TEST(NarrowSecondLensLimitsTheEntrancePupil) {
     LensDesign d;
     d.elements.push_back(MakeElement(LensShape::Biconvex, 100.0, kDefaultGlassIndex, 6.0, 15.0));
     Element second = MakeElement(LensShape::Biconvex, 100.0, kDefaultGlassIndex, 6.0, 8.0);   // narrower
@@ -79,8 +79,10 @@ TEST(ApertureStopCreatesVignettingCount) {
     d.elements.push_back(second);
     const AnalysisResult a = AnalyzeCollimatedBeam(d, AnalysisSettings{});
     CHECK(a.valid);
-    CHECK(a.raysPassed < a.raysTraced);                    // the narrow second lens blocks the outer rays
-    CHECK(a.raysPassed > 0);
+    CHECK(a.pupilRadius < 15.0 && a.pupilRadius > 4.0);   // the beam is cut down to what the 2nd lens can pass
+    CHECK(a.limitedBy.find("rim of lens 2") != std::string::npos);
+    CHECK(a.raysPassed == a.raysTraced);                   // ... so every ray we then trace gets through
+    CHECK_NEAR(a.fNumber, a.efl / (2.0 * a.pupilRadius), 1e-9);   // f-number follows from the cut-down pupil
 }
 
 TEST(CsvHasOneRowPerRay) {

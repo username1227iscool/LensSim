@@ -1,0 +1,22 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": -8.0,
+    "semi_diameter": 10.0
+  },
+  "elements": [
+    {
+      "name": "Biconvex f=100",
+      "z": 0.0,
+      "front_radius": 102.32753478449699,
+      "rear_radius": -102.32753478449699,
+      "center_thickness": 6.0,
+      "semi_diameter": 15.0,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    }
+  ]
+}

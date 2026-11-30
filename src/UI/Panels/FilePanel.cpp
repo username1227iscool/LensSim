@@ -3,6 +3,7 @@
 // (Popups must be opened and drawn from the same place in the ImGui ID stack, which is why.)
 #include "UI/Panels/Panels.h"
 #include "Core/IO/LensFile.h"
+#include "Core/IO/Prescription.h"
 #include "Core/Log/Log.h"
 #include <imgui.h>
 
@@ -48,15 +49,18 @@ void DoNew(PanelState& s) {
 
 bool LoadFrom(PanelState& s, const fs::path& path, std::string& error) {
     LensDesign loaded;
-    if (!LoadLensFile(path, loaded, error)) {
+    const std::string ext = path.extension().string();
+    const bool isTable = (ext == ".csv" || ext == ".txt");            // a prescription table, not a .lens file
+    if (!(isTable ? LoadPrescriptionFile(path, loaded, error) : LoadLensFile(path, loaded, error))) {
         LS_WARN("Could not open {}: {}", path.string(), error);
         return false;
     }
     s.design = std::move(loaded);
     s.selectedLens = s.design.elements.empty() ? -1 : 0;
-    s.currentFile = IsPreset(path) ? fs::path{} : path;     // presets are never overwritten by Save
+    // Presets and imported tables are never overwritten by Save: the first Save asks for a new name.
+    s.currentFile = (isTable || IsPreset(path)) ? fs::path{} : path;
     s.dirty = false;
-    SetStatus(s, std::string("Opened ") + path.filename().string() + (IsPreset(path) ? " (preset)" : ""));
+    SetStatus(s, std::string(isTable ? "Imported " : "Opened ") + path.filename().string() + (IsPreset(path) ? " (preset)" : ""));
     LS_INFO("Opened {} ({} lenses)", path.string(), s.design.elements.size());
     return true;
 }
@@ -93,15 +97,18 @@ void Proceed(PanelState& s, FileAction action, const fs::path& path) {
 
 fs::path UserLensDirectory() { std::error_code ec; return fs::current_path(ec) / "lenses"; }
 fs::path PresetDirectory()   { std::error_code ec; return fs::current_path(ec) / "assets" / "presets"; }
+fs::path PrescriptionDirectory() { std::error_code ec; return fs::current_path(ec) / "assets" / "prescriptions"; }
 
-std::vector<fs::path> ListLensFiles(const fs::path& dir) {
+std::vector<fs::path> ListFiles(const fs::path& dir, const char* extension) {
     std::vector<fs::path> files;
     std::error_code ec;
     for (fs::directory_iterator it(dir, ec), end; !ec && it != end; it.increment(ec))
-        if (it->is_regular_file(ec) && it->path().extension() == ".lens") files.push_back(it->path());
+        if (it->is_regular_file(ec) && it->path().extension() == extension) files.push_back(it->path());
     std::sort(files.begin(), files.end());
     return files;
 }
+
+std::vector<fs::path> ListLensFiles(const fs::path& dir) { return ListFiles(dir, ".lens"); }
 
 std::string DisplayName(const PanelState& s) {
     return s.currentFile.empty() ? "Untitled" : s.currentFile.filename().string();
@@ -193,10 +200,10 @@ void DrawFileDialogs(PanelState& s) {
     if (ImGui::BeginPopupModal("Open lens", nullptr)) {
         if (!g_dialogError.empty()) ImGui::TextColored(ImVec4(1.0f, 0.5f, 0.4f, 1.0f), "%s", g_dialogError.c_str());
         ImGui::BeginChild("fileList", ImVec2(0, -ImGui::GetFrameHeightWithSpacing()), ImGuiChildFlags_Borders);
-        auto section = [&](const char* title, const fs::path& dir) {
+        auto section = [&](const char* title, const fs::path& dir, const char* ext) {
             ImGui::SeparatorText(title);
-            const std::vector<fs::path> files = ListLensFiles(dir);
-            if (files.empty()) ImGui::TextDisabled("No .lens files in %s", dir.string().c_str());
+            const std::vector<fs::path> files = ListFiles(dir, ext);
+            if (files.empty()) ImGui::TextDisabled("No %s files in %s", ext, dir.string().c_str());
             for (const fs::path& f : files) {
                 if (ImGui::Selectable(f.stem().string().c_str())) {
                     std::string err;
@@ -205,8 +212,10 @@ void DrawFileDialogs(PanelState& s) {
                 }
             }
         };
-        section("Your lenses", UserLensDirectory());
-        section("Presets", PresetDirectory());
+        section("Your lenses", UserLensDirectory(), ".lens");
+        section("Presets", PresetDirectory(), ".lens");
+        section("Prescription tables (.csv, imported)", PrescriptionDirectory(), ".csv");
+        section("Your prescription tables (.csv)", UserLensDirectory(), ".csv");
         ImGui::EndChild();
         if (ImGui::Button("Cancel")) { g_dialogError.clear(); ImGui::CloseCurrentPopup(); }
         ImGui::EndPopup();

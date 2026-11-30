@@ -109,6 +109,17 @@ void DrawCanvas(PanelState& s, ImVec2 size) {
         DrawLensElement(dl, s.view, vc, e.z, e.frontRadius, e.rearRadius, e.centerThickness, e.semiDiameter, style);
     }
 
+    // The aperture stop: two bars with a gap between them. Rays outside the gap are blocked.
+    if (s.design.stop.enabled) {
+        const double zs = s.design.stop.z, sd = s.design.stop.semiDiameter, bar = 8.0;
+        const ImU32 col = IM_COL32(240, 140, 60, 255);
+        const ImVec2 a0 = ToImVec(s.view.WorldToScreen({zs,  sd}, vc)), a1 = ToImVec(s.view.WorldToScreen({zs,  sd + bar}, vc));
+        const ImVec2 b0 = ToImVec(s.view.WorldToScreen({zs, -sd}, vc)), b1 = ToImVec(s.view.WorldToScreen({zs, -sd - bar}, vc));
+        dl->AddLine(a0, a1, col, 4.0f);
+        dl->AddLine(b0, b1, col, 4.0f);
+        dl->AddText(ImVec2(a1.x + 5, a1.y - 4), col, "stop");
+    }
+
     // Focus markers from the analysis (collimated beam, on axis).
     const AnalysisResult& an = s.analysisResult;
     if (s.showFocusMarkers && an.valid && an.converging) {

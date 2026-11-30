@@ -1,0 +1,72 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": 35.6,
+    "semi_diameter": 20.9
+  },
+  "elements": [
+    {
+      "name": "Biconvex +150",
+      "z": -7.8,
+      "front_radius": 149.4,
+      "rear_radius": -149.4,
+      "center_thickness": 4.5,
+      "semi_diameter": 25.0,
+      "n": 1.5,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Biconvex +100",
+      "z": 0.8,
+      "front_radius": 99.3,
+      "rear_radius": -99.3,
+      "center_thickness": 4.6,
+      "semi_diameter": 20.0,
+      "n": 1.5,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Biconvex +50",
+      "z": 6.2,
+      "front_radius": 49.3,
+      "rear_radius": -49.3,
+      "center_thickness": 5.0,
+      "semi_diameter": 15.0,
+      "n": 1.5,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Biconcave -100",
+      "z": 13.6,
+      "front_radius": -99.3,
+      "rear_radius": 99.3,
+      "center_thickness": 2.0,
+      "semi_diameter": 15.0,
+      "n": 1.5,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Biconcave -75",
+      "z": 20.0,
+      "front_radius": -74.2,
+      "rear_radius": 74.2,
+      "center_thickness": 2.5,
+      "semi_diameter": 20.0,
+      "n": 1.5,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Biconcave -150",
+      "z": 28.0,
+      "front_radius": -149.2,
+      "rear_radius": 149.2,
+      "center_thickness": 2.5,
+      "semi_diameter": 25.0,
+      "n": 1.5,
+      "cemented_to_previous": false
+    }
+  ]
+}

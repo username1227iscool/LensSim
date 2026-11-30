@@ -1,0 +1,16 @@
+# Template: copy this file, replace the rows with a prescription from a patent or textbook, then
+# File > Open and pick it from the "Prescription tables" list. Save it as a .lens file afterwards.
+#
+# One row per surface, front to back:   radius, thickness, index, semi_diameter [, stop]
+#   radius         mm, + = centre of curvature on the right.  0 / inf / flat = flat surface
+#   thickness      mm from this surface to the next one
+#   index          refractive index of the glass BEHIND this surface (1.0 = air)
+#   semi_diameter  mm, optional
+#   stop           add the word "stop" on a flat row with index 1.0 to mark the aperture stop
+# Glass directly followed by glass (no air row between) is imported as a CEMENTED pair.
+#
+# This example: an aperture stop, then a cemented crown+flint doublet.
+   0,        4.0,   1.0,    8,  stop
+  60.0,      6.0,   1.5168, 15
+ -45.0,      3.0,   1.62,   15      # cemented interface (glass behind it too)
+-150.0,     80.0,   1.0,    15      # last thickness = distance to the sensor

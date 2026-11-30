@@ -12,6 +12,7 @@ std::string LensToJson(const LensDesign& d) {
     j["format"] = "LensSimulator";
     j["version"] = kLensFileVersion;
     j["surrounding_index"] = d.surroundingIndex;
+    j["stop"] = {{"enabled", d.stop.enabled}, {"z", d.stop.z}, {"semi_diameter", d.stop.semiDiameter}};
     j["elements"] = json::array();
     for (const Element& e : d.elements) {
         j["elements"].push_back({
@@ -22,6 +23,7 @@ std::string LensToJson(const LensDesign& d) {
             {"center_thickness", e.centerThickness},
             {"semi_diameter", e.semiDiameter},
             {"n", e.n},
+            {"cemented_to_previous", e.cementToPrevious},
         });
     }
     return j.dump(2) + "\n";
@@ -72,6 +74,24 @@ bool LensFromJson(const std::string& text, LensDesign& out, std::string& error) 
     d.surroundingIndex = j.value("surrounding_index", 1.0);
     if (!(d.surroundingIndex >= 1.0)) { error = "\"surrounding_index\" must be at least 1."; return false; }
 
+    if (j.contains("stop") && !j["stop"].is_null()) {                    // added in version 2
+        const json& js = j["stop"];
+        if (!js.is_object()) { error = "\"stop\" must be an object."; return false; }
+        d.stop.enabled = js.value("enabled", false);
+        if (d.stop.enabled) {
+            if (!js.contains("z") || !js["z"].is_number() || !js.contains("semi_diameter") || !js["semi_diameter"].is_number()) {
+                error = "Aperture stop needs numeric \"z\" and \"semi_diameter\".";
+                return false;
+            }
+            d.stop.z = js["z"].get<double>();
+            d.stop.semiDiameter = js["semi_diameter"].get<double>();
+            if (!(d.stop.semiDiameter > 0.0) || !std::isfinite(d.stop.z)) {
+                error = "Aperture stop: semi-diameter must be positive.";
+                return false;
+            }
+        }
+    }
+
     int id = 0;
     for (const json& je : j["elements"]) {
         ++id;
@@ -92,6 +112,8 @@ bool LensFromJson(const std::string& text, LensDesign& out, std::string& error) 
             error = "Element " + std::to_string(id) + ": a radius of 0 is not allowed.";
             return false;
         }
+        if (je.contains("cemented_to_previous") && je["cemented_to_previous"].is_boolean())   // version 2
+            e.cementToPrevious = je["cemented_to_previous"].get<bool>();
         d.elements.push_back(e);
     }
     SortByPosition(d);

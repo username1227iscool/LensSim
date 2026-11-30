@@ -25,11 +25,23 @@ struct Element {
     double centerThickness = 6.0;    // thickness on the axis
     double semiDiameter = 15.0;      // clear aperture radius (rays beyond this are blocked)
     double n = kDefaultGlassIndex;   // refractive index
+    // Cemented (glued) to the element before it: the two share one surface and touch, with no air gap.
+    // For a cemented element, z and frontRadius are DERIVED (see SortByPosition), not free.
+    bool cementToPrevious = false;
+};
+
+// A thin ring that blocks rays outside `semiDiameter`. It does not bend light.
+// Real lenses use one to set the f-number; it must sit in an air gap (not inside glass).
+struct ApertureStop {
+    bool enabled = false;
+    double z = 0.0;
+    double semiDiameter = 10.0;
 };
 
 struct LensDesign {
     std::vector<Element> elements;   // keep sorted front-to-back by z (SortByPosition)
     double surroundingIndex = 1.0;   // 1.0 = air
+    ApertureStop stop;
 };
 
 // One refracting surface, ready for ray tracing.
@@ -39,8 +51,9 @@ struct SurfaceRecord {
     double semiDiameter = 0.0;
     double nBefore = 1.0;            // index on the light-entry side
     double nAfter = 1.0;             // index on the light-exit side
-    int elementIndex = 0;
+    int elementIndex = 0;            // index into the (sorted) design, -1 for the aperture stop
     bool isFront = true;
+    bool isStop = false;             // aperture stop: clips rays, never refracts
 };
 
 enum class LensShape { Biconvex, PlanoConvex, Biconcave, PlanoConcave };
@@ -66,10 +79,17 @@ const char* ShapeName(const Element& e);
 Element MakeElement(LensShape shape, double focalLength, double n = kDefaultGlassIndex,
                     double centerThickness = 6.0, double semiDiameter = 15.0);
 
+// Orders elements front-to-back by z, keeping each cemented group together, and updates the derived
+// values of cemented elements (shared front radius, touching position). Call it after any edit.
 void SortByPosition(LensDesign& d);
 std::vector<SurfaceRecord> BuildSurfaces(const LensDesign& d);
 std::vector<Issue> Validate(const LensDesign& d);
 bool HasErrors(const std::vector<Issue>& issues);
 LensDesign DefaultDesign();
+// Uniformly scales every length in the design by k (radii, thicknesses, positions, apertures).
+// The focal length scales by k and the f-number is unchanged: a "50 mm version" of a 100 mm design.
+LensDesign ScaledDesign(const LensDesign& d, double k);
+// Cheap fingerprint of every number in the design; lets the UI recompute heavy analysis only when it changed.
+unsigned long long DesignHash(const LensDesign& d);
 
 }

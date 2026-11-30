@@ -78,3 +78,36 @@ TEST(LoadedElementsAreSortedByPosition) {
     CHECK(LensFromJson(LensToJson(d), back, err));
     CHECK(back.elements[0].name == "near");
 }
+
+TEST(Version1FilesStillLoad) {
+    // A file exactly as the previous version of the program wrote it (no stop, no cemented flag).
+    const char* v1 = R"({"format":"LensSimulator","version":1,"surrounding_index":1.0,"elements":[
+        {"name":"old","z":0.0,"front_radius":100.0,"rear_radius":-100.0,"center_thickness":6.0,"semi_diameter":15.0,"n":1.5168}]})";
+    LensDesign d; std::string err;
+    CHECK(LensFromJson(v1, d, err));
+    CHECK(d.elements.size() == 1);
+    CHECK(!d.stop.enabled);
+    CHECK(!d.elements[0].cementToPrevious);
+}
+
+TEST(Version2RoundTripKeepsStopAndCementing) {
+    LensDesign d;
+    Element a = MakeElement(LensShape::Biconvex, 100.0);
+    Element b = MakeElement(LensShape::Biconcave, 200.0); b.cementToPrevious = true;
+    d.elements = {a, b};
+    d.stop.enabled = true; d.stop.z = -7.5; d.stop.semiDiameter = 9.25;
+    SortByPosition(d);
+    LensDesign back; std::string err;
+    CHECK(LensFromJson(LensToJson(d), back, err));
+    CHECK(back.elements.size() == 2);
+    CHECK(back.elements[1].cementToPrevious);
+    CHECK(back.elements[1].z == d.elements[1].z);
+    CHECK(back.stop.enabled); CHECK(back.stop.z == -7.5); CHECK(back.stop.semiDiameter == 9.25);
+}
+
+TEST(NewerFileVersionsAreRejected) {
+    LensDesign d; std::string err;
+    CHECK(!LensFromJson("{\"format\":\"LensSimulator\",\"version\":3,\"elements\":[]}", d, err));
+    CHECK(err.find("version 3") != std::string::npos);
+    CHECK(!LensFromJson("{\"format\":\"LensSimulator\",\"version\":2,\"stop\":{\"enabled\":true},\"elements\":[]}", d, err));
+}

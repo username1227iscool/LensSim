@@ -55,6 +55,9 @@ struct PanelState {
     // ---- analysis ---------------------------------------------------------------------
     AnalysisSettings analysisSettings;
     AnalysisResult analysisResult;         // refreshed every frame (cheap)
+    FieldSettings fieldSettings;           // off-axis analysis (heavier: only recomputed when the design or settings change)
+    FieldResult fieldResult;
+    unsigned long long fieldKey = 0;       // fingerprint of what fieldResult was computed from
 
     // ---- file handling ----------------------------------------------------------------
     FileAction fileRequest = FileAction::None;   // set by menu / shortcuts, handled in DrawFileDialogs
@@ -83,6 +86,8 @@ void DrawFileDialogs(PanelState& state);   // shortcuts + Save As / Open / unsav
 void SetStatus(PanelState& state, const std::string& message);
 std::filesystem::path UserLensDirectory();     // <working dir>/lenses
 std::filesystem::path PresetDirectory();       // <working dir>/assets/presets
+std::filesystem::path PrescriptionDirectory(); // <working dir>/assets/prescriptions
+std::vector<std::filesystem::path> ListFiles(const std::filesystem::path& dir, const char* extension);
 std::vector<std::filesystem::path> ListLensFiles(const std::filesystem::path& dir);
 std::string DisplayName(const PanelState& state);
 

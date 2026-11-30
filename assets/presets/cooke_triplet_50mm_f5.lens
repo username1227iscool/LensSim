@@ -1,0 +1,42 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": 12.64148,
+    "semi_diameter": 4.0
+  },
+  "elements": [
+    {
+      "name": "L1 positive (SK16 crown)",
+      "z": 1.62948,
+      "front_radius": 22.01359,
+      "rear_radius": -435.76044,
+      "center_thickness": 3.25896,
+      "semi_diameter": 8.0,
+      "n": 1.62041,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "L2 negative (F2 flint)",
+      "z": 9.766495,
+      "front_radius": -22.21328,
+      "rear_radius": 20.29192,
+      "center_thickness": 0.99997,
+      "semi_diameter": 7.0,
+      "n": 1.62004,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "L3 positive (SK16 crown)",
+      "z": 16.49293,
+      "front_radius": 79.6836,
+      "rear_radius": -18.39533,
+      "center_thickness": 2.95208,
+      "semi_diameter": 7.5,
+      "n": 1.62041,
+      "cemented_to_previous": false
+    }
+  ]
+}

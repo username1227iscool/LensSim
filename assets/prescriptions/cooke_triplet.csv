@@ -1,0 +1,16 @@
+# Cooke triplet, EFL ~50 mm, ~f/5   (three elements: positive - negative - positive)
+#
+# Source: the widely circulated "Cooke triplet" sample prescription used in lens-design tutorials and
+# open-source optics libraries (the architecture is H. Dennis Taylor's 1893 Cooke triplet design).
+# Typed from memory of that sample, then checked here: it gives EFL 50.02 mm and a near-diffraction-
+# limited on-axis spot at f/5. Treat it as an EDUCATIONAL example and verify against the original
+# source before relying on exact digits. Semi-diameters and stop size are my choices, not the source's.
+#
+# radius,    thickness, index,   semi_diameter
+  22.01359,   3.25896,  1.62041, 8.0        # element 1: positive, SK16 crown (nd 1.62041)
+-435.76044,   6.00755,  1.0,     8.0
+ -22.21328,   0.99997,  1.62004, 7.0        # element 2: negative, F2 flint   (nd 1.62004)
+  20.29192,   2.375,    1.0,     7.0
+   0,         2.37541,  1.0,     4.0,  stop # aperture stop in the air gap
+  79.68360,   2.95208,  1.62041, 7.5        # element 3: positive, SK16 crown
+ -18.39533,  42.20778,  1.0,     7.5        # last thickness = distance to the sensor

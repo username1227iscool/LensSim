@@ -1,0 +1,32 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": false,
+    "z": 0.0,
+    "semi_diameter": 10.0
+  },
+  "elements": [
+    {
+      "name": "Crown (positive)",
+      "z": 0.0,
+      "front_radius": 54.96764996421324,
+      "rear_radius": -42.699211383299826,
+      "center_thickness": 6.0,
+      "semi_diameter": 15.0,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Flint (negative)",
+      "z": 4.5,
+      "front_radius": -42.699211383299826,
+      "rear_radius": -201.29684866015586,
+      "center_thickness": 3.0,
+      "semi_diameter": 15.0,
+      "n": 1.62,
+      "cemented_to_previous": true
+    }
+  ]
+}

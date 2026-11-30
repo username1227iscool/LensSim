@@ -1,0 +1,22 @@
+# Double Gauss (Planar-type) objective, EFL ~93 mm, ~f/4   (six elements in four groups)
+#   positive meniscus | cemented doublet | STOP | cemented doublet | positive element
+#
+# Source: the widely circulated "Double Gauss" sample prescription (about 28 degree field) from lens-design
+# textbooks/tutorials and open-source optics libraries; the Gauss architecture goes back to the 19th
+# century and is the basis of most fast 50 mm normal lenses. Typed from memory, then checked here: EFL 92.7 mm
+# and a well-corrected on-axis spot at f/4. EDUCATIONAL example - verify against the original source before
+# relying on exact digits. Glass indices are the catalog values from the sample; semi-diameters and the
+# stop size are my choices.
+#
+# radius,    thickness,  index,  semi_diameter
+  56.20238,   8.75,      1.67,   20           # 1: positive meniscus
+ 152.28580,   0.5,       1.0,    20
+  37.68262,  12.5,       1.67,   18           # 2: front doublet - crown (positive)
+   0,         3.8,       1.699,  17           #    cemented flat interface, then flint (negative)
+  24.23130,  16.369945,  1.0,    16
+   0,        13.747957,  1.0,    10.0, stop   # aperture stop
+ -28.37731,   3.8,       1.603,  15           # 3: rear doublet - flint (negative)
+   0,        11.5,       1.658,  15           #    cemented flat interface, then crown (positive)
+ -37.92546,   0.5,       1.0,    15
+ 177.41176,   7.0,       1.658,  14           # 4: positive element
+ -79.41143,  60.0,       1.0,    14           # last thickness = distance to the sensor

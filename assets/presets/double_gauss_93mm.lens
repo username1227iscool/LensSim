@@ -1,0 +1,72 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": 41.919945,
+    "semi_diameter": 10.0
+  },
+  "elements": [
+    {
+      "name": "1 positive meniscus",
+      "z": 4.375,
+      "front_radius": 56.20238,
+      "rear_radius": 152.2858,
+      "center_thickness": 8.75,
+      "semi_diameter": 20.0,
+      "n": 1.67,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "2a doublet crown",
+      "z": 15.5,
+      "front_radius": 37.68262,
+      "rear_radius": 1000000000.0,
+      "center_thickness": 12.5,
+      "semi_diameter": 17.0,
+      "n": 1.67,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "2b doublet flint",
+      "z": 23.65,
+      "front_radius": 1000000000.0,
+      "rear_radius": 24.2313,
+      "center_thickness": 3.8,
+      "semi_diameter": 16.0,
+      "n": 1.699,
+      "cemented_to_previous": true
+    },
+    {
+      "name": "3a doublet flint",
+      "z": 57.567902,
+      "front_radius": -28.37731,
+      "rear_radius": 1000000000.0,
+      "center_thickness": 3.8,
+      "semi_diameter": 15.0,
+      "n": 1.603,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "3b doublet crown",
+      "z": 65.217902,
+      "front_radius": 1000000000.0,
+      "rear_radius": -37.92546,
+      "center_thickness": 11.5,
+      "semi_diameter": 15.0,
+      "n": 1.658,
+      "cemented_to_previous": true
+    },
+    {
+      "name": "4 positive",
+      "z": 74.967902,
+      "front_radius": 177.41176,
+      "rear_radius": -79.41143,
+      "center_thickness": 7.0,
+      "semi_diameter": 14.0,
+      "n": 1.658,
+      "cemented_to_previous": false
+    }
+  ]
+}

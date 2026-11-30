@@ -122,34 +122,74 @@ Element MakeElement(LensShape shape, double f, double n, double thickness, doubl
 }
 
 void SortByPosition(LensDesign& d) {
-    std::stable_sort(d.elements.begin(), d.elements.end(),
-                     [](const Element& a, const Element& b) { return a.z < b.z; });
+    // A cemented element belongs to the group of the element in front of it; groups move as one block.
+    std::vector<std::vector<Element>> groups;
+    for (Element e : d.elements) {
+        if (e.cementToPrevious && !groups.empty()) {
+            groups.back().push_back(e);
+        } else {
+            e.cementToPrevious = false;                  // the first element of a group is never cemented
+            groups.push_back({e});
+        }
+    }
+    std::stable_sort(groups.begin(), groups.end(),
+                     [](const std::vector<Element>& a, const std::vector<Element>& b) { return a.front().z < b.front().z; });
+    d.elements.clear();
+    for (std::vector<Element>& g : groups) {
+        for (size_t i = 1; i < g.size(); ++i) {
+            g[i].frontRadius = g[i - 1].rearRadius;      // one shared surface
+            g[i].z = g[i - 1].z + 0.5 * (g[i - 1].centerThickness + g[i].centerThickness);   // touching
+        }
+        for (const Element& e : g) d.elements.push_back(e);
+    }
 }
 
 std::vector<SurfaceRecord> BuildSurfaces(const LensDesign& design) {
     LensDesign d = design;
     SortByPosition(d);
     std::vector<SurfaceRecord> out;
-    out.reserve(d.elements.size() * 2);
+    out.reserve(d.elements.size() * 2 + 1);
     for (size_t i = 0; i < d.elements.size(); ++i) {
         const Element& e = d.elements[i];
         const double sd = EffectiveSemiDiameter(e);
-        SurfaceRecord front;
-        front.vertexZ = e.z - 0.5 * e.centerThickness;
-        front.radius = e.frontRadius;
-        front.semiDiameter = sd;
-        front.nBefore = d.surroundingIndex;
-        front.nAfter = e.n;
-        front.elementIndex = static_cast<int>(i);
-        front.isFront = true;
-        SurfaceRecord rear = front;
+        if (e.cementToPrevious && !out.empty()) {
+            // The glued surface already exists (the previous element's rear): glass now continues behind it.
+            SurfaceRecord& shared = out.back();
+            shared.nAfter = e.n;
+            shared.semiDiameter = std::min(shared.semiDiameter, sd);
+        } else {
+            SurfaceRecord front;
+            front.vertexZ = e.z - 0.5 * e.centerThickness;
+            front.radius = e.frontRadius;
+            front.semiDiameter = sd;
+            front.nBefore = d.surroundingIndex;
+            front.nAfter = e.n;
+            front.elementIndex = static_cast<int>(i);
+            front.isFront = true;
+            out.push_back(front);
+        }
+        SurfaceRecord rear;
         rear.vertexZ = e.z + 0.5 * e.centerThickness;
         rear.radius = e.rearRadius;
+        rear.semiDiameter = sd;
         rear.nBefore = e.n;
         rear.nAfter = d.surroundingIndex;
+        rear.elementIndex = static_cast<int>(i);
         rear.isFront = false;
-        out.push_back(front);
         out.push_back(rear);
+    }
+
+    if (d.stop.enabled) {
+        SurfaceRecord stop;
+        stop.vertexZ = d.stop.z;
+        stop.radius = kFlatRadius;
+        stop.semiDiameter = d.stop.semiDiameter;
+        stop.elementIndex = -1;
+        stop.isStop = true;
+        auto at = std::find_if(out.begin(), out.end(), [&](const SurfaceRecord& s) { return s.vertexZ > stop.vertexZ; });
+        // The stop takes whatever medium the ray is in at that point, so it never bends light.
+        stop.nBefore = stop.nAfter = (at == out.begin()) ? d.surroundingIndex : (at - 1)->nAfter;
+        out.insert(at, stop);
     }
     return out;
 }
@@ -189,6 +229,7 @@ std::vector<Issue> Validate(const LensDesign& design) {
     for (size_t i = 0; i + 1 < d.elements.size(); ++i) {
         const Element& a = d.elements[i];
         const Element& b = d.elements[i + 1];
+        if (b.cementToPrevious) continue;                 // glued together on purpose
         const double h = std::min(EffectiveSemiDiameter(a), EffectiveSemiDiameter(b));
         double minGap = 1e300;
         constexpr int kSamples = 24;
@@ -202,7 +243,46 @@ std::vector<Issue> Validate(const LensDesign& design) {
             error(Fmt("Lenses %d and %d overlap (gap %.2f mm). Move them apart.", static_cast<int>(i) + 1,
                       static_cast<int>(i) + 2, minGap));
     }
+
+    if (d.stop.enabled) {
+        if (d.stop.semiDiameter <= 0.0) error("Aperture stop: semi-diameter must be positive.");
+        for (size_t i = 0; i < d.elements.size(); ++i) {
+            const Element& e = d.elements[i];
+            if (d.stop.z > e.z - 0.5 * e.centerThickness && d.stop.z < e.z + 0.5 * e.centerThickness)
+                error(Fmt("Aperture stop is inside the glass of lens %d. Move it into an air gap.", static_cast<int>(i) + 1));
+        }
+    }
     return out;
+}
+
+LensDesign ScaledDesign(const LensDesign& d, double k) {
+    LensDesign out = d;
+    for (Element& e : out.elements) {
+        e.z *= k;
+        if (!IsFlatRadius(e.frontRadius)) e.frontRadius *= k;
+        if (!IsFlatRadius(e.rearRadius)) e.rearRadius *= k;
+        e.centerThickness *= k;
+        e.semiDiameter *= k;
+    }
+    out.stop.z *= k;
+    out.stop.semiDiameter *= k;
+    return out;
+}
+
+unsigned long long DesignHash(const LensDesign& d) {
+    unsigned long long h = 1469598103934665603ull;             // FNV-1a
+    auto mix = [&](const void* p, size_t n) {
+        const unsigned char* b = static_cast<const unsigned char*>(p);
+        for (size_t i = 0; i < n; ++i) { h ^= b[i]; h *= 1099511628211ull; }
+    };
+    auto mixD = [&](double v) { mix(&v, sizeof v); };
+    mixD(d.surroundingIndex);
+    mixD(d.stop.enabled ? 1.0 : 0.0); mixD(d.stop.z); mixD(d.stop.semiDiameter);
+    for (const Element& e : d.elements) {
+        mixD(e.z); mixD(e.frontRadius); mixD(e.rearRadius); mixD(e.centerThickness);
+        mixD(e.semiDiameter); mixD(e.n); mixD(e.cementToPrevious ? 1.0 : 0.0);
+    }
+    return h;
 }
 
 LensDesign DefaultDesign() {

@@ -73,6 +73,16 @@ bool DrawMainShell(PanelState& p) {
                     }
                 ImGui::EndMenu();
             }
+            if (ImGui::BeginMenu("Import prescription")) {
+                const auto tables = ListFiles(PrescriptionDirectory(), ".csv");
+                if (tables.empty()) ImGui::TextDisabled("No tables found in assets/prescriptions");
+                for (const auto& f : tables)
+                    if (ImGui::MenuItem(f.stem().string().c_str())) {
+                        p.requestedPath = f;
+                        p.fileRequest = FileAction::OpenPath;
+                    }
+                ImGui::EndMenu();
+            }
             ImGui::Separator();
             if (ImGui::MenuItem("Save", "Ctrl+S")) p.fileRequest = FileAction::Save;
             if (ImGui::MenuItem("Save As...", "Ctrl+Shift+S")) p.fileRequest = FileAction::SaveAs;

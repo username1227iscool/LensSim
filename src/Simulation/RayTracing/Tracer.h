@@ -31,6 +31,13 @@ bool IntersectSurface(const SurfaceRecord& s, const Vec3& origin, const Vec3& di
 // Positions are (x, y, z) with z along the optical axis; meridional rays have x = 0.
 TraceResult TraceRay(const std::vector<SurfaceRecord>& surfaces, const Ray& ray);
 
+// Ray aiming. Finds the start point (on the plane z = startZ) of a ray with the given direction so that it
+// lands at (targetX, targetY) on surface `targetIndex` - e.g. the middle of the aperture stop. Use
+// targetIndex = -1 to aim at the plane of the first surface vertex (nothing refracts before it).
+// Pass surfaces with huge semi-diameters so the search is never cut short by a rim.
+bool AimRay(const std::vector<SurfaceRecord>& surfaces, int targetIndex, const Vec3& direction,
+            double targetX, double targetY, double startZ, Vec3& origin);
+
 struct ParaxialResult {
     std::vector<Vec2> points;            // (z, y)
     double finalZ = 0, finalHeight = 0, finalSlope = 0;

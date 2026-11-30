@@ -1,0 +1,42 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": 34.11744523024743,
+    "semi_diameter": 10.795395865119408
+  },
+  "elements": [
+    {
+      "name": "L1 positive (crown)",
+      "z": 4.397720413573693,
+      "front_radius": 59.41135461560849,
+      "rear_radius": -1176.0516130396536,
+      "center_thickness": 8.795440827147386,
+      "semi_diameter": 21.590791730238816,
+      "n": 1.62041,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "L2 negative (flint)",
+      "z": 26.358294934927347,
+      "front_radius": -59.95028776568491,
+      "rear_radius": 54.76482731583346,
+      "center_thickness": 2.6987680008108637,
+      "semi_diameter": 18.891942763958966,
+      "n": 1.62004,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "L3 positive (crown)",
+      "z": 44.511927081425966,
+      "front_radius": 215.05400148945722,
+      "rear_radius": -49.646217354876754,
+      "center_thickness": 7.967218056375426,
+      "semi_diameter": 20.24136724709889,
+      "n": 1.62041,
+      "cemented_to_previous": false
+    }
+  ]
+}

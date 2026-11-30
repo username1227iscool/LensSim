@@ -1,0 +1,52 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": 71.5035640000526,
+    "semi_diameter": 17.682231061986435
+  },
+  "elements": [
+    {
+      "name": "Front crown (+)",
+      "z": 23.316379565234545,
+      "front_radius": -59.524630313553494,
+      "rear_radius": -34.051138179308346,
+      "center_thickness": 46.63275913046909,
+      "semi_diameter": 18.928714041754844,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Front flint (cemented)",
+      "z": 58.29094891308636,
+      "front_radius": -34.051138179308346,
+      "rear_radius": -72.08435694344881,
+      "center_thickness": 23.316379565234545,
+      "semi_diameter": 19.5019595466169,
+      "n": 1.62,
+      "cemented_to_previous": true
+    },
+    {
+      "name": "Rear flint (-)",
+      "z": 84.71617908701883,
+      "front_radius": 237.37370744393553,
+      "rear_radius": -215.43117673785136,
+      "center_thickness": 23.316379565234545,
+      "semi_diameter": 20.392217339108647,
+      "n": 1.62,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Rear crown (+)",
+      "z": 118.13632313052169,
+      "front_radius": 90.35859675682705,
+      "rear_radius": 132.02655138173654,
+      "center_thickness": 38.860632608724245,
+      "semi_diameter": 20.499816181223487,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    }
+  ]
+}

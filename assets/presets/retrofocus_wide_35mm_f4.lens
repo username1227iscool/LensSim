@@ -1,0 +1,92 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": 56.48500432898078,
+    "semi_diameter": 3.75736486186718
+  },
+  "elements": [
+    {
+      "name": "Front negative meniscus 1",
+      "z": 1.9573919344923187,
+      "front_radius": 80.94926021919906,
+      "rear_radius": 49.93736057476209,
+      "center_thickness": 3.9147838689846375,
+      "semi_diameter": 24.3460648425198,
+      "n": 1.62,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Front negative meniscus 2",
+      "z": 22.334593747057156,
+      "front_radius": 55.85076289764906,
+      "rear_radius": 34.947881683661016,
+      "center_thickness": 3.9147838689846375,
+      "semi_diameter": 17.74685378111209,
+      "n": 1.62,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Gauss 1 positive meniscus",
+      "z": 38.08101666365922,
+      "front_radius": 36.32237411531032,
+      "rear_radius": 247.76776283777082,
+      "center_thickness": 4.439364907428579,
+      "semi_diameter": 13.903168343001036,
+      "n": 1.67,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Gauss 2a crown",
+      "z": 43.94144811552922,
+      "front_radius": 14.634722380570897,
+      "rear_radius": 15.211659610582174,
+      "center_thickness": 6.341949867755113,
+      "semi_diameter": 11.163228261570861,
+      "n": 1.67,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Gauss 2b flint",
+      "z": 48.07639942930556,
+      "front_radius": 15.211659610582174,
+      "rear_radius": 9.251965678925782,
+      "center_thickness": 1.9279527597975545,
+      "semi_diameter": 8.35468233697938,
+      "n": 1.699,
+      "cemented_to_previous": true
+    },
+    {
+      "name": "Gauss 3a flint",
+      "z": 65.68606810597475,
+      "front_radius": -17.753521680333865,
+      "rear_radius": -377.6337585034983,
+      "center_thickness": 1.9279527597975545,
+      "semi_diameter": 9.635349349886937,
+      "n": 1.603,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Gauss 3b crown",
+      "z": 69.5673414250409,
+      "front_radius": -377.6337585034983,
+      "rear_radius": -17.286918798007882,
+      "center_thickness": 5.8345938783347036,
+      "semi_diameter": 10.970948627767342,
+      "n": 1.658,
+      "cemented_to_previous": true
+    },
+    {
+      "name": "Gauss 4 positive",
+      "z": 74.73015839145782,
+      "front_radius": 118.01454606677537,
+      "rear_radius": -41.37615683330138,
+      "center_thickness": 3.5514919259428637,
+      "semi_diameter": 12.62610635276637,
+      "n": 1.658,
+      "cemented_to_previous": false
+    }
+  ]
+}
