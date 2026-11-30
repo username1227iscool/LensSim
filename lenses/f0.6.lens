@@ -1,0 +1,42 @@
+{
+  "format": "LensSimulator",
+  "version": 2,
+  "surrounding_index": 1.0,
+  "stop": {
+    "enabled": true,
+    "z": 24.9,
+    "semi_diameter": 24.84
+  },
+  "elements": [
+    {
+      "name": "Biconvex",
+      "z": 3.2,
+      "front_radius": 119.33,
+      "rear_radius": -123.0,
+      "center_thickness": 14.6,
+      "semi_diameter": 30.4,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Biconvex",
+      "z": 17.0,
+      "front_radius": 65.83,
+      "rear_radius": 1000000000.0,
+      "center_thickness": 9.4,
+      "semi_diameter": 28.2,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    },
+    {
+      "name": "Biconvex",
+      "z": 35.6,
+      "front_radius": 20.5,
+      "rear_radius": 21.5,
+      "center_thickness": 17.4,
+      "semi_diameter": 35.8,
+      "n": 1.5168,
+      "cemented_to_previous": false
+    }
+  ]
+}

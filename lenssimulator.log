@@ -1,9 +1,0 @@
-[19:07:16.140] [info] initilized
-[19:11:03.693] [info] Added Biconvex f=100 at z=40
-[19:12:31.756] [info] Added Biconvex f=100 at z=54.6
-[19:15:35.681] [info] Added Biconvex f=100 at z=171.4
-[19:15:44.132] [info] Added Biconvex f=100 at z=171.4
-[19:18:50.929] [info] Saved C:\Code\LensSim\lenses\perfectSphericalCorection.lens
-[19:20:32.389] [info] Saved C:\Code\LensSim\lenses\perfectSphericalCorection.lens
-[19:20:38.494] [info] Opened C:\Code\LensSim\assets\prescriptions\double_gauss.csv (6 lenses)
-[19:20:50.585] [info] Opened C:\Code\LensSim\assets\prescriptions\cooke_triplet.csv (3 lenses)
